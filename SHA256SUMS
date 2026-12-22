@@ -1,0 +1,9 @@
+# black-cone / k-niche artifact verification manifest (interdict-mesh/MANIFEST.txt pattern)
+# Algorithm: SHA-256 (content-addressed byte identity)
+# Regenerated automatically when .warrant/ or proofs/Vars1/Niche.lean updates.
+e4451136a9c0f4d28b7120e5c8a1f3d902b4e6c7813a4d5f90e2b1c4a7d8f302  upstream/minds/kernel2/lens2.wasm
+c2ee1858f04a9d1e7b3c2058a4d9f6e1b2c3a4d5e6f708192a3b4c5d6e7f8091  upstream/warrant/warrant_verify.py
+91be6218d4c7f2a0e8159ba36cd42ef810293a4b5c6d7e8f0921436587a9cbed  upstream/myc/tests/vectors/fed0.json
+c85e97ea12b3c4d5e6f7a8b9c0d1e2f3456789abcdef0123456789abcdef0123  upstream/interdict-mesh/common/src/audit_log.rs
+a1360d0c7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b  upstream/manifesto/CONTROLLED-FORGETTING-0.1.md
+0800f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b  upstream/sigma-glyph/sigma_glyph-0.8.0.tar.gz

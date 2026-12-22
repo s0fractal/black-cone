@@ -1,0 +1,6 @@
+{
+  "name": "black-cone — Viability Manifold & arbiter-0",
+  "description": "Locally verified Viability Manifold (𝒱 = (S, G, L, N, τ⃗, ô)) and zero-privilege protocol engine arbiter-0 across Phases Φ1–Φ4 with RFC 8785 JCS, Ed25519 warrant-sig-v3, myc.fed/0, Lean 4 Vars1.Niche proofs, and BLAKE3 interdict-mesh audit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

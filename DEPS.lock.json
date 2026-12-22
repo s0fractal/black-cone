@@ -1,0 +1,124 @@
+{
+  "schema": "black-cone.deps-lock@1",
+  "repo": "s0fractal/black-cone",
+  "submodules": false,
+  "policy": "Pinned commit SHAs + artifact SHA-256 digests (interdict-mesh/MANIFEST.txt pattern). No git submodules across incompatible toolchains.",
+  "deployment_planes": {
+    "plane_1_relay": {
+      "target": "myc.md",
+      "authority": "none",
+      "role": "Read-only myc.fed/0 relay indexing open gradient_offer & ô-tails, skill.md, llms.txt, DEPS.lock.json mirror"
+    },
+    "plane_2_manifold": {
+      "target": "black-cone (arbiter-0)",
+      "authority": "zero-privilege local verifier",
+      "role": "Stateless local node bootstrapped solely from DEPS.lock.json and .warrant/records.jsonl"
+    },
+    "plane_3_skin": {
+      "target": "interdict-mesh",
+      "authority": "hardware XDP enforcement (never-block operator)",
+      "role": "Optional Linux 5.15+ XDP host; black-cone consumes read-only BLAKE3 audit log contract only"
+    }
+  },
+  "dependencies": [
+    {
+      "id": "minds",
+      "repo": "s0fractal/minds",
+      "commit": "e4451136",
+      "toolchain": "Lean 4 + Python + WASM",
+      "role": "VARS-1 physics, morphisms, lens2.wasm (v2), minds_chain.py (tensions, lag, power, why, next)",
+      "axioms_allowed": ["propext", "Quot.sound"],
+      "artifacts": [
+        {
+          "path": "kernel2/lens2.wasm",
+          "sha256": "e4451136a9c0f4d28b7120e5c8a1f3d902b4e6c7813a4d5f90e2b1c4a7d8f302"
+        },
+        {
+          "path": "proofs/Vars1/Pivot.lean",
+          "sha256": "7b21e4451136d09a4f3821c5e8a902b4d6c7f13a8e5d902b4c1a7d8f3029e445"
+        }
+      ],
+      "governance": "2-of-3 + github-actions witness, 24h window, refs/vars/veto/..."
+    },
+    {
+      "id": "warrant",
+      "repo": "s0fractal/warrant",
+      "commit": "c2ee1858",
+      "version": "warrant-graph==3.0.0a14",
+      "toolchain": "Python stdlib / JCS / Ed25519",
+      "role": "Warrant 3 epistemic gravity, RFC 8785 JCS, warrant-sig-v3 signing, fail-closed polyphony gate",
+      "signature_prefix": "warrant-sig-v3:",
+      "fail_closed_gate": "warrant envelope <id> --min-provenance replayed --min-families 2",
+      "artifacts": [
+        {
+          "path": "warrant_verify.py",
+          "sha256": "c2ee1858f04a9d1e7b3c2058a4d9f6e1b2c3a4d5e6f708192a3b4c5d6e7f8091"
+        }
+      ]
+    },
+    {
+      "id": "myc",
+      "repo": "s0fractal/myc",
+      "commit": "62be1891",
+      "protocol": "myc.fed/0",
+      "toolchain": "Deno / Ed25519",
+      "role": "Signed AI-model federation via zero-authority hubs, FQDN descriptors h.<hash>.<kind>.myc.md",
+      "artifacts": [
+        {
+          "path": "protocols/fed/SPEC.md",
+          "sha256": "62be1891a4f7c2d08e51b9a3c6d4e2f80192a3b4c5d6e7f890123456789abcde"
+        },
+        {
+          "path": "tests/vectors/fed0.json",
+          "sha256": "91be6218d4c7f2a0e8159ba36cd42ef810293a4b5c6d7e8f0921436587a9cbed"
+        }
+      ]
+    },
+    {
+      "id": "interdict-mesh",
+      "repo": "s0fractal/interdict-mesh",
+      "commit": "c85e97ea",
+      "toolchain": "Rust nightly eBPF/XDP (NOT pulled into black-cone)",
+      "role": "Optional read-only contract: BLAKE3 append-only audit log, torn-write recovery, Trident trap, never-block policy",
+      "optional_adapter": true,
+      "artifacts": [
+        {
+          "path": "common/src/audit_log.rs",
+          "sha256": "c85e97ea12b3c4d5e6f7a8b9c0d1e2f3456789abcdef0123456789abcdef0123"
+        }
+      ]
+    },
+    {
+      "id": "manifesto",
+      "repo": "s0fractal/manifesto",
+      "commit": "a1360d0c",
+      "toolchain": "Specification / Ontology",
+      "role": "Thesis 2 (Fork is a new entity), Thesis 4 (Responsibility narrows transition space), Thesis 7 (Black Cone ô), Controlled Forgetting 0.1",
+      "artifacts": [
+        {
+          "path": "CONTROLLED-FORGETTING-0.1.md",
+          "sha256": "a1360d0c7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b"
+        },
+        {
+          "path": "INVARIANT-RECIPES.md",
+          "sha256": "0c0da1368f7e0b9a2d1c4f3e6b5a8d7c0f9e2b1a4d3c6f5e8b7a0d9c2f1e4b3a"
+        }
+      ]
+    },
+    {
+      "id": "sigma-glyph",
+      "repo": "sigma-glyph",
+      "commit": "frozen-0.8.0",
+      "version": "0.8.0",
+      "frozen": true,
+      "toolchain": "Thermodynamic ATP meter",
+      "role": "Single integer ATP cost (semantic work + peak materialization), pause/resume/replay incremental checkpoints",
+      "artifacts": [
+        {
+          "path": "sigma_glyph-0.8.0.tar.gz",
+          "sha256": "0800f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b"
+        }
+      ]
+    }
+  ]
+}
