@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { blake3 } from '@noble/hashes/blake3.js';
-import { NicheWireEnvelope, SignedWarrantRecord, WarrantRecordKind, ProvenanceLevel } from './types.ts';
+import type { NicheWireEnvelope, SignedWarrantRecord, WarrantRecordKind, ProvenanceLevel } from './types.ts';
 
 // ASN.1 DER prefixes for 32-byte raw Ed25519 keys (RFC 8410)
 const ED25519_PKCS8_PREFIX = Buffer.from('302e020100300506032b657004220420', 'hex');

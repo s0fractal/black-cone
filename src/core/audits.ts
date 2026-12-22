@@ -1,10 +1,10 @@
 import {
-  AttackSimulationResult,
-  InterdictAuditEntry,
-  InterdictAuditReport,
-  MutantAuditResult,
+  type AttackSimulationResult,
+  type InterdictAuditEntry,
+  type InterdictAuditReport,
+  type MutantAuditResult,
   RelianceVerdict,
-  Spore,
+  type Spore,
 } from './types.ts';
 import {
   InvariantAssertionError,

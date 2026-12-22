@@ -18,7 +18,7 @@
 import readline from 'node:readline';
 import { arbiterNode } from '../src/core/arbiter.ts';
 import { canonicalizeJcs } from '../src/core/crypto.ts';
-import { CoalitionProposalInput } from '../src/core/types.ts';
+import type { CoalitionProposalInput } from '../src/core/types.ts';
 
 interface JsonRpcRequest {
   jsonrpc: '2.0';

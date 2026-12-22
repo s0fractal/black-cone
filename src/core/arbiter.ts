@@ -1,38 +1,38 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  AgentOnboardRequest,
-  AgentOnboardResult,
-  ArbiterRelyResult,
-  ArbiterRouteResult,
-  ArbiterSenseResult,
-  ArtifactNode,
-  BatchRpcCall,
-  BatchRpcResponse,
-  CoalitionProposalInput,
-  CoalitionProposalResult,
-  DepsLockManifest,
-  DryRunResult,
-  E2EPactStep,
-  E2EPactTrace,
-  GitHubPinCheck,
-  GoldenVectorReport,
-  GradientOpportunity,
-  LeanTheoremSummary,
-  MetabolizeResult,
-  NicheWellKnownManifest,
-  NicheWireEnvelope,
+  type AgentOnboardRequest,
+  type AgentOnboardResult,
+  type ArbiterRelyResult,
+  type ArbiterRouteResult,
+  type ArbiterSenseResult,
+  type ArtifactNode,
+  type BatchRpcCall,
+  type BatchRpcResponse,
+  type CoalitionProposalInput,
+  type CoalitionProposalResult,
+  type DepsLockManifest,
+  type DryRunResult,
+  type E2EPactStep,
+  type E2EPactTrace,
+  type GitHubPinCheck,
+  type GoldenVectorReport,
+  type GradientOpportunity,
+  type LeanTheoremSummary,
+  type MetabolizeResult,
+  type NicheWellKnownManifest,
+  type NicheWireEnvelope,
   RelianceVerdict,
-  SignedWarrantRecord,
-  Spore,
+  type SignedWarrantRecord,
+  type Spore,
   TENSION_AXES,
-  TensionAxis,
-  TensionVector,
-  UtilityBreakdown,
-  WireVerifyReport,
+  type TensionAxis,
+  type TensionVector,
+  type UtilityBreakdown,
+  type WireVerifyReport,
 } from './types.ts';
 import {
-  Ed25519Keypair,
+  type Ed25519Keypair,
   canonicalizeJcs,
   deriveEd25519Keypair,
   formatMycFqdn,
@@ -58,9 +58,9 @@ import {
 } from './manifold.ts';
 import { forkSporeStrict } from './audits.ts';
 import {
-  CompiledRecipeResult,
-  LiveAnchoredPact,
-  SigmaGlyphCheckpoint,
+  type CompiledRecipeResult,
+  type LiveAnchoredPact,
+  type SigmaGlyphCheckpoint,
   compileControlledForgettingRecipe,
   computeLedgerMerkleBlake3,
   createSigmaCheckpoint,
@@ -377,39 +377,47 @@ export class ArbiterZeroNode {
   }
 
   private syncLedgerDisk(overwrite: boolean): void {
-    const safeDir = ensureInsideWorkspace(WARRANT_DIR);
-    const safeFile = ensureInsideWorkspace(WARRANT_RECORDS_FILE);
-    if (!fs.existsSync(safeDir)) {
-      fs.mkdirSync(safeDir, { recursive: true });
-    }
-    if (overwrite || !fs.existsSync(safeFile)) {
-      const content = this.records.map((r) => canonicalizeJcs(r)).join('\n') + '\n';
-      fs.writeFileSync(safeFile, content, 'utf8');
-    } else {
-      // Load existing valid lines from disk if already persisted
-      const raw = fs.readFileSync(safeFile, 'utf8');
-      const loaded: SignedWarrantRecord[] = [];
-      for (const line of raw.split('\n')) {
-        if (!line.trim()) continue;
-        try {
-          const parsed = JSON.parse(line) as SignedWarrantRecord;
-          if (verifyWarrantRecord(parsed).valid) {
-            loaded.push(parsed);
+    try {
+      const safeDir = ensureInsideWorkspace(WARRANT_DIR);
+      const safeFile = ensureInsideWorkspace(WARRANT_RECORDS_FILE);
+      if (!fs.existsSync(safeDir)) {
+        fs.mkdirSync(safeDir, { recursive: true });
+      }
+      if (overwrite || !fs.existsSync(safeFile)) {
+        const content = this.records.map((r) => canonicalizeJcs(r)).join('\n') + '\n';
+        fs.writeFileSync(safeFile, content, 'utf8');
+      } else {
+        // Load existing valid lines from disk if already persisted
+        const raw = fs.readFileSync(safeFile, 'utf8');
+        const loaded: SignedWarrantRecord[] = [];
+        for (const line of raw.split('\n')) {
+          if (!line.trim()) continue;
+          try {
+            const parsed = JSON.parse(line) as SignedWarrantRecord;
+            if (verifyWarrantRecord(parsed).valid) {
+              loaded.push(parsed);
+            }
+          } catch {
+            // ignore malformed trailing line
           }
-        } catch {
-          // ignore malformed trailing line
+        }
+        if (loaded.length > 0) {
+          this.records = loaded;
         }
       }
-      if (loaded.length > 0) {
-        this.records = loaded;
-      }
+    } catch {
+      // Fallback to in-memory ledger if container filesystem is read-only
     }
   }
 
   private appendRecordToLedger(record: SignedWarrantRecord): void {
     this.records.push(record);
-    const safeFile = ensureInsideWorkspace(WARRANT_RECORDS_FILE);
-    fs.appendFileSync(safeFile, `${canonicalizeJcs(record)}\n`, 'utf8');
+    try {
+      const safeFile = ensureInsideWorkspace(WARRANT_RECORDS_FILE);
+      fs.appendFileSync(safeFile, `${canonicalizeJcs(record)}\n`, 'utf8');
+    } catch {
+      // In-memory ledger remains authoritative if disk is read-only
+    }
   }
 
   public getDepsLock(): DepsLockManifest {

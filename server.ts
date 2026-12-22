@@ -8,7 +8,7 @@ import {
   runInterdictMeshAudit,
   runThreeMandatoryAttacks,
 } from './src/core/audits.ts';
-import {
+import type {
   AgentOnboardRequest,
   BatchRpcCall,
   CoalitionProposalInput,
@@ -330,9 +330,11 @@ async function startServer() {
     res.send(fs.readFileSync(sdkPath, 'utf8'));
   });
 
-  // Mount Vite middleware in dev or serve built static files in prod
-  const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
+  // Mount Vite middleware in dev or serve built static files in prod / Cloud Run
+  const distDir = path.resolve(__dirname, 'dist');
+  const hasBuiltDist = fs.existsSync(path.join(distDir, 'index.html'));
+  const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.K_SERVICE);
+  if (!isProd || !hasBuiltDist) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -340,7 +342,6 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));

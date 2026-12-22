@@ -1,11 +1,13 @@
-export enum RelianceVerdict {
-  DO_NOT_RELY = 'DO_NOT_RELY',
-  WAITING = 'WAITING',
-  NOT_DONE = 'NOT_DONE',
-  SUPERSEDED = 'SUPERSEDED',
-  RELY_ON_RECORDS = 'RELY_ON_RECORDS',
-  RELY = 'RELY',
-}
+export const RelianceVerdict = {
+  DO_NOT_RELY: 'DO_NOT_RELY',
+  WAITING: 'WAITING',
+  NOT_DONE: 'NOT_DONE',
+  SUPERSEDED: 'SUPERSEDED',
+  RELY_ON_RECORDS: 'RELY_ON_RECORDS',
+  RELY: 'RELY',
+} as const;
+
+export type RelianceVerdict = (typeof RelianceVerdict)[keyof typeof RelianceVerdict];
 
 export const VERDICT_ORDER: readonly RelianceVerdict[] = [
   RelianceVerdict.DO_NOT_RELY,

@@ -1,13 +1,13 @@
 import {
-  ArtifactNode,
-  CoalitionProposalInput,
-  CoalitionProposalResult,
-  ProvenanceLevel,
+  type ArtifactNode,
+  type CoalitionProposalInput,
+  type CoalitionProposalResult,
+  type ProvenanceLevel,
   RelianceVerdict,
-  Spore,
+  type Spore,
   TENSION_AXES,
-  TensionVector,
-  UtilityBreakdown,
+  type TensionVector,
+  type UtilityBreakdown,
   VERDICT_ORDER,
 } from './types.ts';
 

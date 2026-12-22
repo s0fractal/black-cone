@@ -1,11 +1,11 @@
 import {
-  ArtifactNode,
+  type ArtifactNode,
   RelianceVerdict,
-  SignedWarrantRecord,
-  Spore,
+  type SignedWarrantRecord,
+  type Spore,
 } from './types.ts';
 import {
-  Ed25519Keypair,
+  type Ed25519Keypair,
   blake3Hex,
   canonicalizeJcs,
   formatMycFqdn,
